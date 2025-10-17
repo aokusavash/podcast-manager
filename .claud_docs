@@ -9,12 +9,12 @@ This file provides guidance for AI assistants working on the podcast manager pro
 This project has comprehensive planning documentation. **Always reference these files** before making decisions:
 
 ### Core Planning Documents
-- **@project-overview.md** - Vision, phases, ultimate goal
-- **@user-flow.md** - Phase 1 user journey (URL → Processing → Summary)
-- **@tech-stack.md** - Technology stack with best practices and common pitfalls
-- **@project-rules.md** - **PRIMARY SOURCE**: Coding standards, file organization, AI-first development rules
-- **@ui-rules.md** - Design principles, UX patterns, component behaviors
-- **@theme-rules.md** - Visual design tokens (colors, typography, spacing)
+- **@_docs/project-overview.md** - Vision, phases, ultimate goal
+- **@_docs/user-flow.md** - Phase 1 user journey (URL → Processing → Summary)
+- **@_docs/tech-stack.md** - Technology stack with best practices and common pitfalls
+- **@_docs/project-rules.md** - **PRIMARY SOURCE**: Coding standards, file organization, AI-first development rules
+- **@_docs/ui-rules.md** - Design principles, UX patterns, component behaviors
+- **@_docs/theme-rules.md** - Visual design tokens (colors, typography, spacing)
 
 ### Development Phases
 - **@_docs/phases/README.md** - Phase overview and timeline
@@ -25,7 +25,7 @@ This project has comprehensive planning documentation. **Always reference these 
 
 ---
 
-## Critical Rules (from @project-rules.md)
+## Critical Rules (from @_docs/project-rules.md)
 
 ### AI-First Development
 1. **500 line maximum per file** - If approaching limit, split into smaller modules
@@ -86,7 +86,7 @@ config/          # Configuration constants
 
 ---
 
-## Design System Quick Reference (from @theme-rules.md)
+## Design System Quick Reference (from @_docs/theme-rules.md)
 
 ### Colors
 - Primary: `primary-500` (#6366F1 - Indigo)
@@ -124,7 +124,7 @@ When starting development:
 
 ## Common Patterns
 
-### Component Structure (from @project-rules.md)
+### Component Structure (from @_docs/project-rules.md)
 ```typescript
 /**
  * Component file header
@@ -138,7 +138,7 @@ When starting development:
 // 5. Helper components (if small)
 ```
 
-### API Route Structure (from @project-rules.md)
+### API Route Structure (from @_docs/project-rules.md)
 ```typescript
 /**
  * API route file header
@@ -188,8 +188,8 @@ Before considering any code complete:
 - [ ] No console.logs (except intentional logging)
 
 ### UI/UX (for components)
-- [ ] Follows @ui-rules.md principles
-- [ ] Uses @theme-rules.md tokens
+- [ ] Follows @_docs/ui-rules.md principles
+- [ ] Uses @_docs/theme-rules.md tokens
 - [ ] Responsive (mobile + desktop)
 - [ ] Keyboard accessible
 
@@ -197,10 +197,10 @@ Before considering any code complete:
 
 ## When in Doubt
 
-1. Check @project-rules.md first
+1. Check @_docs/project-rules.md first
 2. Reference the specific phase document for current task
-3. Look at @tech-stack.md for technology-specific guidance
-4. Follow @ui-rules.md and @theme-rules.md for UI decisions
+3. Look at @_docs/tech-stack.md for technology-specific guidance
+4. Follow @_docs/ui-rules.md and @_docs/theme-rules.md for UI decisions
 5. Ask for clarification rather than making assumptions
 
 ---
