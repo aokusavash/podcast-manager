@@ -1,36 +1,77 @@
-NOTE: This is an example of a project overview. It is not a real project.
-For the sake of demonstration, this document is very sparse, to show how little you need to get started.
-The more detailed your project overview is, the less gaps the AI will need to fill, and the better your docs (and your project) will be.
-
 # Project Overview
 
-This project is a speed build challenge to build a fully functional Grammarly clone, then enhance it with advanced AI-driven features that surpass existing writing tools. The goal is to leverage modern AI development tools and methodologies throughout the process.
+This project aims to save time and maximize insights from podcasts by:
+- Automatically **summarizing** episodes into concise highlight reels.
+- **Tracking individual speakers** across episodes to observe how their viewpoints evolve over time.
+
+The goal is to create a personal podcast insight engine that functions like an intelligent assistant: surfacing key ideas, themes, and shifts in perspective across time and formats (podcasts, YouTube interviews, etc.).
 
 ---
 
-## Phase 1: Core Clone
+### Phase 1: End-to-End Summarizer
+This is the core summarization feature.
+- Input: Podcast episode link or YouTube video
+- Fetch or generate transcript
+- Run LLM summarization
+- Display key points to user
 
-Develop a complete writing assistant with the following essential features:
+### Phase 2: Inventory of podcasts
 
-- **Real-time grammar and spell checking**
-- **Basic style suggestions and readability analysis**
-- **Clean, responsive text editor interface**
-- **User authentication and document management**
-- **Core functionality matching Grammarly’s base experience**
+This allows system to either view the users's `Watch Later` or other playlist and automatically summarize podcasts and surface them to the user.
 
----
+- User can choose playlist of theirs they want to be automatically summarized
+- User can choose particular concepts / insights they want to keep track of
 
-## Phase 2: AI Enhancement
-
-Elevate the clone by integrating advanced AI features tailored to a specific niche:
-
-- **Context-aware suggestions powered by large language models**
-- **Personalized writing recommendations based on user goals**
-- **Advanced style analysis beyond rule-based corrections**
-- **Intelligent content generation and improvement suggestions**
+### Phase 3: Speaker Profiles
+Allow users to track what particular people (who show up in podcassts) are saying over time.
+- Add diarization step (use API)
+- Let user tag speakers (e.g. “Chamath”)
+- Collect tagged speaker’s quotes over time
+- Show history and evolution of their ideas
 
 ---
 
 ## Ultimate Goal
+Allow the user to save time watching too many podcasts trying to glean information out of hours of content and instead have AI agents reviewing podcasts of interest and surfacing key insights for the user to consume, and dive deeper into if they so choose.
 
-Deliver a next-generation writing assistant that demonstrates how AI-first principles and modern language models can revolutionize writing assistance—surpassing the capabilities of traditional tools like Grammarly.
+
+
+<!-- ---
+
+## Key Features (MVP)
+
+- **Summarization Pipeline**
+  - Ingest audio (via podcast RSS or YouTube URL)
+  - Transcribe audio using a third-party service
+  - Summarize transcript using a LLM (e.g. OpenAI, Claude)
+  - Output: Bullet points or narrative summary
+
+- **Speaker Tracking (Phase 2)**
+  - Diarization: Separate audio by speaker
+  - Assign known speakers via tags or manual review
+  - Aggregate all quotes/insights by speaker across episodes
+  - Optional: Timeline view of speaker opinions evolving over time
+
+---
+
+## Tech Stack
+
+| Layer          | Tech                                   |
+|----------------|----------------------------------------|
+| Frontend       | React + Next.js (SSR optional)         |
+| Backend        | Node.js (API routes or serverless)     |
+| Hosting        | Vercel (Frontend + Serverless backend) |
+| Transcription  | Third-party API (e.g., Whisper, AssemblyAI, Deepgram) |
+| Summarization  | OpenAI, Claude, or other LLM API       |
+| Storage (opt)  | Plan TBD: Simple JSON / Firebase / DB  |
+
+---
+
+
+## Future Ideas
+
+- Semantic search across past podcast summaries
+- Visualize trends by topic or speaker
+- Weekly digest email from new episodes
+- Personal feed of “my favorite voices” and their latest takes
+- Compare what different speakers say on the same topic
