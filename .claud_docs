@@ -1,0 +1,219 @@
+# Claude Code AI Assistant Instructions
+
+This file provides guidance for AI assistants working on the podcast manager project.
+
+---
+
+## Project Documentation
+
+This project has comprehensive planning documentation. **Always reference these files** before making decisions:
+
+### Core Planning Documents
+- **@project-overview.md** - Vision, phases, ultimate goal
+- **@user-flow.md** - Phase 1 user journey (URL → Processing → Summary)
+- **@tech-stack.md** - Technology stack with best practices and common pitfalls
+- **@project-rules.md** - **PRIMARY SOURCE**: Coding standards, file organization, AI-first development rules
+- **@ui-rules.md** - Design principles, UX patterns, component behaviors
+- **@theme-rules.md** - Visual design tokens (colors, typography, spacing)
+
+### Development Phases
+- **@_docs/phases/README.md** - Phase overview and timeline
+- **@_docs/phases/phase-0-setup.md** - Barebones setup (1-2 hours)
+- **@_docs/phases/phase-1-mvp.md** - Core functionality (4-6 hours)
+- **@_docs/phases/phase-2-polish.md** - UX enhancements (3-4 hours)
+- **@_docs/phases/phase-3-production.md** - Production readiness (3-5 hours)
+
+---
+
+## Critical Rules (from @project-rules.md)
+
+### AI-First Development
+1. **500 line maximum per file** - If approaching limit, split into smaller modules
+2. **File headers required** - Every file needs a comment explaining its purpose
+3. **JSDoc/TSDoc required** - All exported functions must be documented with:
+   - Description
+   - Parameters with types
+   - Return type
+   - Throws (if applicable)
+   - Examples (for complex functions)
+4. **Descriptive naming** - No abbreviations unless standard (URL, API)
+5. **Flat structure** - Max 3 levels of directory nesting
+
+### TypeScript Standards
+- Strict mode always enabled (`strict: true`)
+- No `any` types - use `unknown` and narrow
+- Interfaces for object shapes, types for unions
+- PascalCase for types/interfaces, camelCase for functions/variables
+
+### React/Next.js Patterns
+- Server Components by default (no `'use client'` unless needed)
+- Client Components only for: interactivity, hooks, browser APIs
+- Named exports preferred over default exports
+- Component files: PascalCase (`UrlInput.tsx`)
+- Props interfaces: `ComponentNameProps`
+- Event handlers: prefix with `handle` (`handleSubmit`)
+- Boolean props: prefix with `is/has/should` (`isLoading`)
+
+### File Organization
+```
+app/              # Next.js 14 App Router (pages, layouts, API routes)
+components/       # React components
+  ui/            # ShadCN primitives
+  *.tsx          # Feature components
+lib/             # Business logic, services, utilities
+types/           # TypeScript type definitions
+config/          # Configuration constants
+```
+
+### Import Order
+1. External dependencies (React, Next.js, third-party)
+2. Internal UI components (from components/)
+3. Internal utilities/services (from lib/)
+4. Types (type imports)
+5. Styles
+
+---
+
+## Tech Stack Quick Reference
+
+- **Framework**: Next.js 14 (App Router)
+- **Language**: TypeScript (strict mode)
+- **Styling**: Tailwind CSS + ShadCN UI
+- **APIs**: YouTube Transcript, OpenAI GPT-4
+- **Deployment**: Vercel
+- **Validation**: Zod
+- **Icons**: Lucide React
+
+---
+
+## Design System Quick Reference (from @theme-rules.md)
+
+### Colors
+- Primary: `primary-500` (#6366F1 - Indigo)
+- Text: `neutral-900` (#111827)
+- Background: `neutral-50` (#F9FAFB)
+- Success: `success` (#10B981)
+- Error: `error` (#EF4444)
+
+### Typography
+- Font: Inter
+- Headings: `text-3xl sm:text-4xl font-bold`
+- Body: `text-lg text-neutral-900`
+- Small: `text-sm text-neutral-500`
+
+### Spacing
+- Use Tailwind's 4px scale: `space-y-4`, `p-6`, `mb-8`
+- Cards: `p-4 sm:p-6`
+- Sections: `space-y-8`
+
+---
+
+## Current Development Phase
+
+**Phase**: Not started (currently in planning)
+**Next Step**: Begin with @_docs/phases/phase-0-setup.md
+
+When starting development:
+1. Follow phase documents in order (0 → 1 → 2 → 3)
+2. Complete all features in a phase before moving to next
+3. Test after each feature
+4. Commit after each feature with descriptive messages
+5. Check "Success Criteria" at end of each phase
+
+---
+
+## Common Patterns
+
+### Component Structure (from @project-rules.md)
+```typescript
+/**
+ * Component file header
+ */
+'use client' // Only if needed
+
+// 1. Imports (grouped by type)
+// 2. Type definitions
+// 3. Constants
+// 4. Main component
+// 5. Helper components (if small)
+```
+
+### API Route Structure (from @project-rules.md)
+```typescript
+/**
+ * API route file header
+ */
+import { NextRequest, NextResponse } from 'next/server'
+
+// Validation schema
+const schema = z.object({...})
+
+export async function POST(request: NextRequest) {
+  try {
+    // Parse, validate, process, return
+  } catch (error) {
+    // Log and return error
+  }
+}
+```
+
+### Error Handling
+- Try-catch in all API routes
+- Log errors to console (include context)
+- Return user-friendly messages (never expose stack traces)
+- Use Zod for input validation
+
+---
+
+## Code Quality Checklist
+
+Before considering any code complete:
+
+### Functionality
+- [ ] Code works as intended
+- [ ] Edge cases handled
+- [ ] Errors handled gracefully
+
+### Code Quality
+- [ ] No file exceeds 500 lines
+- [ ] File has header comment
+- [ ] All functions have JSDoc/TSDoc
+- [ ] Descriptive variable/function names
+- [ ] No `any` types
+
+### Standards
+- [ ] Follows file naming conventions
+- [ ] Imports are organized
+- [ ] TypeScript strict mode passes
+- [ ] No console.logs (except intentional logging)
+
+### UI/UX (for components)
+- [ ] Follows @ui-rules.md principles
+- [ ] Uses @theme-rules.md tokens
+- [ ] Responsive (mobile + desktop)
+- [ ] Keyboard accessible
+
+---
+
+## When in Doubt
+
+1. Check @project-rules.md first
+2. Reference the specific phase document for current task
+3. Look at @tech-stack.md for technology-specific guidance
+4. Follow @ui-rules.md and @theme-rules.md for UI decisions
+5. Ask for clarification rather than making assumptions
+
+---
+
+## Communication Style
+
+When working with the user:
+- Be concise and direct
+- Explain technical decisions when made
+- Ask clarifying questions if requirements are ambiguous
+- Highlight when deviating from established patterns (with reason)
+- Suggest improvements but respect user's final decisions
+
+---
+
+This project is designed to be AI-first: modular, well-documented, and easy to understand. Help maintain these standards in all contributions.
